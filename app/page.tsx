@@ -1,6 +1,7 @@
 // app/page.tsx
 
 import Footer from "./components/Footer";
+import { HeroWarpVideo } from "./components/HeroWarpedVideo";
 import HomeHero from "./components/HomeHero";
 import Navbar from "./components/Navbar";
 import Process from "./components/Process";
@@ -14,6 +15,8 @@ export default function Home() {
     <main>
       <Navbar />
       <HomeHero />
+      {/* <HeroWarpVideo videoSrc="/showreel.webm" /> */}
+
       <Values />
       <TrustedBySection />
       <SelectedWorks />

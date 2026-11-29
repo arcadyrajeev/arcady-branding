@@ -17,23 +17,48 @@ export default function Values() {
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[1.4fr_0.6fr] md:gap-10">
           {/* Left */}
+
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
             className="flex flex-col justify-between"
           >
             <h2 className="font-alan-sans text-[clamp(3rem,8vw,8rem)] font-bold leading-[0.92] tracking-[-0.06em] text-black">
-              A BRAND DESIGN STUDIO
-              <br />
-              FOR NEXT-GEN BUSINESSES.
+              {["A BRAND DESIGN", "STUDIO", "FOR NEXT-GEN", "BUSINESSES."].map(
+                (line, index) => (
+                  <span key={index} className="block overflow-hidden">
+                    <motion.span
+                      className="block"
+                      variants={{
+                        hidden: { y: "110%" },
+                        visible: {
+                          y: "0%",
+                          transition: {
+                            duration: 1,
+                            ease: [0.02, 1, 0.6, 1],
+                            delay: index * 0.2,
+                          },
+                        },
+                      }}
+                    >
+                      {line}
+                    </motion.span>
+                  </span>
+                ),
+              )}
             </h2>
 
-            <p className="mt-10 max-w-xl font-alan-sans text-lg leading-[1.4] text-black/75 md:text-2xl">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.35 }}
+              className="mt-10 max-w-xl font-alan-sans text-lg leading-[1.4] text-black/75 md:text-2xl"
+            >
               We shape how businesses are positioned, perceived, and experienced
               through thoughtful strategy and distinctive design.
-            </p>
+            </motion.p>
           </motion.div>
 
           {/* Right */}
